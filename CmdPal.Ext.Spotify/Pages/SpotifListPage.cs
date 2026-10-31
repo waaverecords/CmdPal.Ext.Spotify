@@ -178,7 +178,7 @@ internal sealed partial class SpotifyListPage : DynamicListPage
 
         if (searchResponse.Tracks?.Items != null)
             results.AddRange(searchResponse.Tracks.Items.Where(track => track != null).Select(track =>
-                new ListItem(new ResumePlaybackCommand(_spotifyClient, new PlayerResumePlaybackRequest() { Uris = [track.Uri] }))
+                new ListItem(new ResumePlaybackCommand(_spotifyClient, new PlayerResumePlaybackRequest() { ContextUri = track.Album.Uri, Uris = [track.Uri] }))
                 {
                     Title = track.Name,
                     Subtitle = $"{Resources.ResultSongSubTitle}{(track.Explicit ? $" • {Resources.ResultSongExplicitSubTitle}" : "")} • {Resources.ResultSongBySubTitle} {string.Join(", ", track.Artists.Select(x => x.Name))}",
